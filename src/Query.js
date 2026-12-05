@@ -7,15 +7,15 @@
 
 export const Query = class {
     static conditions = {
-        '=':    (col, val) => { return col === val }, 
-        '==':   (col, val) => { return col == val }, 
-        '!=':   (col, val) => { return col != val },
-        '!==':  (col, val) => { return col !== val },
-        '>':    (col, val) => { return col > val }, 
-        '>=':   (col, val) => { return col >= val }, 
-        '<':    (col, val) => { return col < val },
-        '<=':   (col, val) => { return col <= val }, 
-        '%':    (col, val) => { return col || col.indexOf(val) !== -1 }, 
+        '=':   (col, val) => col === val, 
+        '==':  (col, val) => col == val, 
+        '!=':  (col, val) => col != val,
+        '!==': (col, val) => col !== val,
+        '>':   (col, val) => col > val, 
+        '>=':  (col, val) => col >= val, 
+        '<':   (col, val) => col < val,
+        '<=':  (col, val) => col <= val, 
+        '%':   (col, val) => typeof col === 'string' && col.toLocaleLowerCase().indexOf(val.toLocaleLowerCase()) !== -1,
         // in - whereIn
         // notIn - whereNotIn
     }
