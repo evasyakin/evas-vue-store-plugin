@@ -26,15 +26,15 @@ export { Group, Block, Tabs, Tab, Addon } from './Model/FieldGrouping.js'
 export const EvasVueStorePlugin = new function () {
     this.models = reactive({})
     this.api = null
-    this.debug = true
+    this.debug = false
     this.validateErrorTemplator
 
     this.install = (app, options) => {
+        if (undefined !== options.debug) this.debug = options.debug
         logger.methodCall('install', [app, options], () => {
             if (options) {
                 if (options.api) this.setApi(options.api)
                 if (options.models) this.setModels(options.models)
-                if (undefined !== options.debug) this.debug = options.debug
                 this.setValidateOptions(options.validate)
             }
             app.config.globalProperties.$models = this.models
