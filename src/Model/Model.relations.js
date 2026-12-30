@@ -64,6 +64,7 @@ export function setModelRelations(Model) {
             let field = this.relation(name)
             if (!field) {
                 console.warn(`Relation field "${name}" not registered in model "${this.$name}"`)
+                continue
             }
             if (cb.apply(this, [field, name])) return true
         }
