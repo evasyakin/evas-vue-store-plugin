@@ -72,19 +72,23 @@ export function setFieldValidate(field) {
         return this.setError('type', { currentType, expectedType })
     }
 
+    field.prototype.validateRangeOrLength = function (type, value) {
+        const checkType = type === 'range' ? this.isNumberType : this.isStringType
+        const checkValue = type === 'range' ? value : value.length
+        
+        const checkNeed = () => checkType && this.validateRequired(value) && !this.isEmptyValue(value)
+        const checkMin = () => (!this.isEmptyValue(this.min) && checkValue < this.min)
+        const checkMax = () => (!this.isEmptyValue(this.max) && checkValue > this.max)
+        return (checkNeed() && (checkMin() || checkMax())) ? this.setError(type) : true
+    }
+
     /**
      * Валидация длины значение.
      * @param { any } value значение
      * @return { Boolean }
      */
     field.prototype.validateLength = function (value) {
-        return (
-            this.isStringType && this.validateRequired(value) && !this.isEmptyValue(value)
-            && (
-                (this.min && value.length < this.min) 
-                || (this.max && value.length > this.max)
-            )
-        ) ? this.setError('length') : true
+        return this.validateRangeOrLength('length', value)
     }
 
     /**
@@ -93,13 +97,7 @@ export function setFieldValidate(field) {
      * @return { Boolean }
      */
     field.prototype.validateRange = function (value) {
-        return (
-            this.isNumberType && this.validateRequired(value) && !this.isEmptyValue(value)
-            && (
-                (this.min && value < this.min) 
-                || (this.max && value > this.max)
-            )
-        ) ? this.setError('range') : true
+        return this.validateRangeOrLength('range', value)
     }
 
     /**
