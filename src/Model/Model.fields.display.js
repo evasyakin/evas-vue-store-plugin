@@ -245,7 +245,7 @@ export function setModelFieldsDisplay(Model) {
         return logger.methodCall(`${this.$entityNameWithId}.$clearFields`, arguments, () => {
             if (!fieldNames) fieldNames = this.$fieldNames()
             fieldNames.forEach(name => {
-                if (name !== 'id') this[name] = this.$state[name]
+                if (name !== 'id') this[name] = structuredClone(this.$state[name])
             })
             return fieldNames
         })
